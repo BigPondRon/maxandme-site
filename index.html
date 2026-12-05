@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Houndabout — everything your dog needs, on one map</title>
+  <meta name="description" content="A map of dog parks, vets, water bowls, bag dispensers, groomers, and more — kept up to date by neighbors.">
+  <!-- Link previews (Facebook, texts, email). Plain tags, no tracking. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Houndabout">
+  <meta property="og:url" content="https://houndabout.dog/">
+  <meta property="og:title" content="Houndabout — everything your dog needs, on one map">
+  <meta property="og:description" content="Dog parks, vets, and bag stations near you, on one map checked by neighbors. Free, with no tracking.">
+  <meta property="og:image" content="https://houndabout.dog/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Houndabout paw logo with the words: Dog parks, vets, and bag stations near you, checked by neighbors.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/AtkinsonHyperlegible_400Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wide">
+  <div class="hero">
+    <h1><img class="logo" src="img/logo.svg" alt="" width="64" height="64">Houndabout</h1>
+    <p class="lead">Every dog park, vet, and bag station near you, checked by real neighbors. Free to use, with no tracking.</p>
+    <div class="card beta" id="beta">
+      <h2>Help us test it</h2>
+      <p>We’re starting in Frazier Park, Lebec, Pine Mountain Club, and Lake of the Woods. Anywhere in California works, but those towns are filled in best. Use it on your walks for two weeks and tell us what’s confusing. Please keep it installed the whole two weeks (Google requires it).</p>
+      <p><strong>Android phone?</strong> The beta opens on Android first. Email us the address of the Google account on your phone (usually your Gmail), and we’ll send you an invitation.</p>
+      <p><strong>iPhone?</strong> Email us too, and we’ll invite you as soon as the iPhone beta is ready.</p>
+      <div class="buttons">
+        <a class="button" href="mailto:support@maxandme.app?subject=Houndabout%20beta&amp;body=I%E2%80%99d%20like%20to%20test%20Houndabout.%0A%0AMy%20phone%20(Android%20or%20iPhone)%3A%20%0AThe%20Google%20account%20email%20on%20my%20phone%20(Android%20only)%3A%20%0ATown%20where%20I%20walk%20my%20dog%3A%20%0A">Email us to join the beta</a>
+      </div>
+      <p>Or write to <strong>support@maxandme.app</strong> from any email you like. <button type="button" class="copy" id="copy" hidden>Copy the address</button></p>
+      <p class="muted">Nothing happened, or the wrong app opened? <a id="gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=support@maxandme.app&amp;su=Houndabout%20beta&amp;body=I%E2%80%99d%20like%20to%20test%20Houndabout.%0A%0AMy%20phone%20(Android%20or%20iPhone)%3A%20%0AThe%20Google%20account%20email%20on%20my%20phone%20(Android%20only)%3A%20%0ATown%20where%20I%20walk%20my%20dog%3A%20%0A" data-app="googlegmail:///co?to=support@maxandme.app&amp;subject=Houndabout%20beta&amp;body=I%E2%80%99d%20like%20to%20test%20Houndabout.%0A%0AMy%20phone%20(Android%20or%20iPhone)%3A%20%0AThe%20Google%20account%20email%20on%20my%20phone%20(Android%20only)%3A%20%0ATown%20where%20I%20walk%20my%20dog%3A%20%0A">Open it in Gmail</a>. We use your email only to invite you and hear what you think. We’ll write back within a day or two.</p>
+    </div>
+  </div>
+
+  <section>
+    <h2>What’s on the map</h2>
+    <!-- Icons: Material Design Icons (Apache 2.0, pictogrammers.com), the same ones the app uses; the bag is the app's own. -->
+    <p>Each category has its own color <em>and</em> its own picture, so you never have to tell colors apart.</p>
+    <ul class="kinds">
+      <li style="--c:#2F7D4A"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11,21V16.74C10.53,16.91 10.03,17 9.5,17C7,17 5,15 5,12.5C5,11.23 5.5,10.09 6.36,9.27C6.13,8.73 6,8.13 6,7.5C6,5 8,3 10.5,3C12.06,3 13.44,3.8 14.25,5C14.33,5 14.41,5 14.5,5A5.5,5.5 0 0,1 20,10.5A5.5,5.5 0 0,1 14.5,16C14,16 13.5,15.93 13,15.79V21H11Z"/></svg>Dog parks</li>
+      <li style="--c:#C56A12"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.06 3C4.63 3 4.22 3.14 3.84 3.42C3.46 3.7 3.24 4.06 3.14 4.5L2.11 8.91C1.86 10 2.06 10.92 2.69 11.73C2.81 11.85 2.93 11.97 3.04 12.07C3.63 12.64 4.28 13 5.22 13C6.16 13 6.91 12.59 7.47 12.05C8.1 12.67 8.86 13 9.8 13C10.64 13 11.44 12.63 12 12.07C12.68 12.7 13.45 13 14.3 13C15.17 13 15.91 12.67 16.54 12.05C17.11 12.62 17.86 13 18.81 13C19.76 13 20.43 12.65 21 12.06C21.09 11.97 21.18 11.87 21.28 11.77C21.94 10.95 22.14 10 21.89 8.91L20.86 4.5C20.73 4.06 20.5 3.7 20.13 3.42C19.77 3.14 19.38 3 18.94 3M18.89 4.97L19.97 9.38C20.06 9.81 19.97 10.2 19.69 10.55C19.44 10.86 19.13 11 18.75 11C18.44 11 18.17 10.9 17.95 10.66C17.73 10.43 17.61 10.16 17.58 9.84L16.97 5M5.06 5H7.03L6.42 9.84C6.3 10.63 5.91 11 5.25 11C4.84 11 4.53 10.86 4.31 10.55C4.03 10.2 3.94 9.81 4.03 9.38M9.05 5H11V9.7C11 10.05 10.89 10.35 10.64 10.62C10.39 10.88 10.08 11 9.7 11C9.36 11 9.07 10.88 8.84 10.59C8.61 10.3 8.5 10 8.5 9.66V9.5M13 5H14.95L15.5 9.5C15.58 9.92 15.5 10.27 15.21 10.57C14.95 10.87 14.61 11 14.2 11C13.89 11 13.61 10.88 13.36 10.62C13.11 10.35 13 10.05 13 9.7M3 14.03V19C3 20.11 3.89 21 5 21C9.67 21 14.33 21 19 21C20.1 21 21 20.11 21 19V14.05C20.45 14.63 19.75 14.96 19 15C18 15.03 17.25 14.74 16.54 14.05C15.94 14.65 15.14 15 14.3 15C13.4 15 12.6 14.64 12 14.07C11.43 14.64 10.65 15 9.78 15C8.87 15 8.07 14.65 7.47 14.05C6.89 14.64 6.1 15 5.23 15C4.33 15 3.66 14.65 3 14.03Z"/></svg>Pet stores</li>
+      <li style="--c:#A63D57"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10,3L8,5V7H5C3.85,7 3.12,8 3,9L2,19C1.88,20 2.54,21 4,21H20C21.46,21 22.12,20 22,19L21,9C20.88,8 20.06,7 19,7H16V5L14,3H10M10,5H14V7H10V5M11,10H13V13H16V15H13V18H11V15H8V13H11V10Z"/></svg>Vets</li>
+      <li style="--c:#8A6232"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2,12L12,3L22,12H19V20H5V12H2M12,18L12.72,17.34C15.3,15 17,13.46 17,11.57C17,10.03 15.79,8.82 14.25,8.82C13.38,8.82 12.55,9.23 12,9.87C11.45,9.23 10.62,8.82 9.75,8.82C8.21,8.82 7,10.03 7,11.57C7,13.46 8.7,15 11.28,17.34L12,18Z"/></svg>Shelters</li>
+      <li style="--c:#4F6D7A"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19,3L13,9L15,11L22,4V3M12,12.5A0.5,0.5 0 0,1 11.5,12A0.5,0.5 0 0,1 12,11.5A0.5,0.5 0 0,1 12.5,12A0.5,0.5 0 0,1 12,12.5M6,20A2,2 0 0,1 4,18C4,16.89 4.9,16 6,16A2,2 0 0,1 8,18C8,19.11 7.1,20 6,20M6,8A2,2 0 0,1 4,6C4,4.89 4.9,4 6,4A2,2 0 0,1 8,6C8,7.11 7.1,8 6,8M9.64,7.64C9.87,7.14 10,6.59 10,6A4,4 0 0,0 6,2A4,4 0 0,0 2,6A4,4 0 0,0 6,10C6.59,10 7.14,9.87 7.64,9.64L10,12L7.64,14.36C7.14,14.13 6.59,14 6,14A4,4 0 0,0 2,18A4,4 0 0,0 6,22A4,4 0 0,0 10,18C10,17.41 9.87,16.86 9.64,16.36L12,14L19,21H22V20L9.64,7.64Z"/></svg>Groomers</li>
+      <li style="--c:#4F8A10"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.7 L7.6 2.0 Q9.9 3.2 12 2.7 Q14.1 3.2 16.4 2.0 Z" style="stroke:#fff;stroke-width:1;stroke-linejoin:round"/><ellipse cx="12" cy="8.9" rx="2.3" ry="1"/><path d="M10.1 11.1 C6.4 12 4.6 14.8 4.6 17.4 C4.6 20.4 7.6 21.9 12 21.9 C16.4 21.9 19.4 20.4 19.4 17.4 C19.4 14.8 17.6 12 13.9 11.1 Q12 11.8 10.1 11.1 Z"/></svg>Bag dispensers</li>
+      <li style="--c:#6B4F3A"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9,3V4H4V6H5V19A2,2 0 0,0 7,21H17A2,2 0 0,0 19,19V6H20V4H15V3H9M9,8H11V17H9V8M13,8H15V17H13V8Z"/></svg>Trash cans</li>
+      <li style="--c:#1D5FBF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12,20A6,6 0 0,1 6,14C6,10 12,3.25 12,3.25C12,3.25 18,10 18,14A6,6 0 0,1 12,20Z"/></svg>Water bowls</li>
+      <li style="--c:#6B3FA0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19,20V22.97H17V20H14V18H17V15H19V18H22V20H19M12,1L21,5V11C21,11.9 20.9,12.78 20.71,13.65C19.9,13.23 19,13 18,13A6,6 0 0,0 12,19C12,20.36 12.45,21.62 13.22,22.62L12,23C6.84,21.74 3,16.55 3,11V5L12,1Z"/></svg>Vaccine clinics</li>
+      <li style="--c:#6B3FA0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19,19H5V8H19M19,3H18V1H16V3H8V1H6V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5A2,2 0 0,0 19,3M16.53,11.06L15.47,10L10.59,14.88L8.47,12.76L7.41,13.82L10.59,17L16.53,11.06Z"/></svg>Vaccine events</li>
+      <li style="--c:#B4336A"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12,21.35L10.55,20.03C5.4,15.36 2,12.27 2,8.5C2,5.41 4.42,3 7.5,3C9.24,3 10.91,3.81 12,5.08C13.09,3.81 14.76,3 16.5,3C19.58,3 22,5.41 22,8.5C22,12.27 18.6,15.36 13.45,20.03L12,21.35Z"/></svg>Adoption events</li>
+      <li style="--c:#0E7490"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11,9H9V2H7V9H5V2H3V9C3,11.12 4.66,12.84 6.75,12.97V22H9.25V12.97C11.34,12.84 13,11.12 13,9V2H11V9M16,6V14H18.5V22H21V2C18.24,2 16,4.24 16,6Z"/></svg>Dog-friendly cafés &amp; restaurants</li>
+    </ul>
+    <p class="muted">Plus hand-picked natural food, treats, and toys, and an Emergency Vet screen, one tap from the map, that lists emergency and 24-hour vets near you, with their phone numbers. In an emergency, call ahead.</p>
+  </section>
+
+  <section>
+    <h2>How neighbors add places</h2>
+    <ol class="steps">
+      <li><strong>Stand at the place</strong> and take a photo with the app’s camera. There’s no photo library, so every photo proves it’s real.</li>
+      <li><strong>The phone checks your location</strong> at the moment you take it, so a pin can’t be dropped from the couch.</li>
+      <li><strong>A reviewer confirms it</strong> before it shows on the map. Anyone standing nearby can later tap “Still here?” to keep it fresh.</li>
+    </ol>
+    <p>Neighbors earn points, ranks, and badges for the small things: a bag dispenser, a water bowl, a vaccine day.</p>
+  </section>
+
+  <section class="promise">
+    <h2>Our promise</h2>
+    <ul>
+      <li><strong>Free, forever.</strong> The map, search, Emergency Vet, and adding places are never locked.</li>
+      <li><strong>No tracking, ever.</strong> No pop-ups, banners, video ads, or ad networks.</li>
+      <li><strong>Honest about money.</strong> To help pay for the app, local businesses may someday pay for a featured listing. It will always say “Sponsored” in plain sight, and never appear on the Emergency Vet screen. Everything useful stays free. <a href="business">How it would work</a></li>
+      <li><strong>Easy to read.</strong> Text follows your phone’s text-size setting.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>About Houndabout</h2>
+    <p>I’m Carson. I live in Frazier Park with my wife and our three dogs.</p>
+    <p>The app is named after my grandma’s dog, Max.</p>
+    <p>Houndabout is a map of what dog owners need nearby: dog parks, vets, emergency vets, bag dispensers, trash cans, and water bowls, added and checked by neighbors. It’s free to use, with no tracking, ever. Questions or ideas? I read every email.</p>
+    <div class="buttons">
+      <a class="button" href="mailto:support@maxandme.app">Email us</a>
+      <a class="button alt" href="business">For businesses and partners</a>
+      <a class="button alt" href="privacy">Privacy policy</a>
+      <a class="button alt" href="terms">Terms of use</a>
+    </div>
+  </section>
+
+  <footer>
+    Questions? Email <a href="mailto:support@maxandme.app">support@maxandme.app</a>.<br>
+    <a href="business">For businesses and partners</a> · <a href="privacy">Privacy policy</a> · <a href="terms">Terms of use</a><br>
+    Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> and <a href="https://overturemaps.org/">Overture Maps</a>.
+  </footer>
+</main>
+<script>
+  // Gmail app on iPhone/iPad; Gmail in the browser everywhere else. Copy button where the browser allows it. No tracking.
+  (function () {
+    var g = document.getElementById('gmail');
+    if (/iPhone|iPad|iPod/.test(navigator.userAgent)) g.href = g.getAttribute('data-app');
+    var c = document.getElementById('copy');
+    if (navigator.clipboard) {
+      c.hidden = false;
+      c.onclick = function () { navigator.clipboard.writeText('support@maxandme.app').then(function () { c.textContent = 'Copied'; }); };
+    }
+  })();
+</script>
+</body>
+</html>

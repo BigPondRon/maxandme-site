@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flyer — Houndabout</title>
+  <meta name="description" content="A printable Houndabout flyer for bulletin boards.">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <style>
+    @font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/AtkinsonHyperlegible_400Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/AtkinsonHyperlegible_700Bold.ttf") format("truetype"); font-weight: 700; }
+    @page { size: letter; margin: 0.4in; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #ddd; font-family: "Atkinson Hyperlegible", Verdana, sans-serif; color: #1A1F1C; }
+    .note { max-width: 8.5in; margin: 1rem auto; padding: 0 1rem; font-size: 1.2rem; }
+    .note button { font: inherit; font-weight: 700; padding: 0.7rem 1.4rem; min-height: 56px; border-radius: 10px; border: 0; background: #1F4D3A; color: #fff; cursor: pointer; }
+    .page { width: 7.7in; min-height: 10.2in; margin: 0 auto 2rem; background: #fff; padding: 0.35in 0.45in 0; display: flex; flex-direction: column; }
+    .top { display: flex; align-items: center; gap: 0.25in; }
+    .top svg { width: 1.15in; height: 1.15in; flex: none; border-radius: 0.22in; }
+    h1 { font-size: 66pt; line-height: 1; margin: 0; color: #1F4D3A; }
+    .what { font-size: 25pt; line-height: 1.25; margin: 0.25in 0 0; font-weight: 700; }
+    .list { font-size: 19pt; line-height: 1.35; margin: 0.12in 0 0; }
+    .join { display: flex; align-items: center; gap: 0.35in; margin-top: 0.3in; border: 4px solid #1F4D3A; border-radius: 0.2in; padding: 0.22in 0.3in; }
+    .qr { width: 2.5in; height: 2.5in; flex: none; }
+    .join h2 { font-size: 30pt; margin: 0 0 0.08in; color: #1F4D3A; line-height: 1.1; }
+    .join p { font-size: 17pt; line-height: 1.3; margin: 0.06in 0 0; }
+    .free { font-size: 18pt; margin: 0.2in 0 0; text-align: center; font-weight: 700; }
+    .tabs { margin-top: auto; display: flex; border-top: 2px dashed #555; height: 2in; flex: none; }
+    .tab { flex: 1; border-left: 2px dashed #555; display: flex; align-items: center; justify-content: center; }
+    .tab:first-child { border-left: 0; }
+    .tab span { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; font-size: 12.5pt; font-weight: 700; line-height: 1.2; }
+    @media print { body { background: #fff; } .note { display: none; } .what { margin-top: 0.15in; } .join { margin-top: 0.2in; } .free { margin-top: 0.12in; } .tabs { height: 1.85in; } .page { margin: 0; width: auto; min-height: 0; height: 10in; padding-top: 0; overflow: hidden; } }
+  </style>
+</head>
+<body>
+  <div class="note">
+    <p>This is a flyer for bulletin boards (post office, feed store, vet, groomer). Print it on plain letter paper, cut the tabs at the bottom, and pin it up.</p>
+    <p><button onclick="window.print()">Print the flyer</button> &nbsp; <a href="./">Back to Houndabout</a></p>
+  </div>
+  <div class="page">
+    <div class="top">
+      <svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" fill="#1F4D3A"/><g fill="#F2EEE5"><path d="M512 520 C 610 520 700 610 735 690 C 770 770 720 830 650 822 C 590 815 560 795 512 795 C 464 795 434 815 374 822 C 304 830 254 770 289 690 C 324 610 414 520 512 520 Z"/><ellipse cx="415" cy="345" rx="68" ry="92" transform="rotate(-12 415 345)"/><ellipse cx="609" cy="345" rx="68" ry="92" transform="rotate(12 609 345)"/><ellipse cx="268" cy="478" rx="60" ry="80" transform="rotate(-32 268 478)"/><ellipse cx="756" cy="478" rx="60" ry="80" transform="rotate(32 756 478)"/></g></svg>
+      <h1>Houndabout</h1>
+    </div>
+    <p class="what">A free map for dog owners, made in Frazier Park.</p>
+    <p class="list">Dog Parks · Vets · Emergency Vets · Pet Stores · Groomers · Bag Dispensers · Trash Cans · Water Bowls · Dog-Friendly Cafés · Vaccine Days</p>
+    <div class="join">
+      <svg class="qr" viewBox="0 0 37 37" role="img" aria-label="QR code for maxandme.app/#beta" shape-rendering="crispEdges"><rect width="37" height="37" fill="#fff"/><path fill="#000" d="M4 4h7v1h-7zM12 4h1v1h-1zM14 4h1v1h-1zM16 4h2v1h-2zM19 4h4v1h-4zM26 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h3v1h-3zM16 5h1v1h-1zM20 5h2v1h-2zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h2v1h-2zM16 6h2v1h-2zM22 6h2v1h-2zM26 6h1v1h-1zM28 6h3v1h-3zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h2v1h-2zM17 7h1v1h-1zM22 7h1v1h-1zM24 7h1v1h-1zM26 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h5v1h-5zM18 8h1v1h-1zM22 8h2v1h-2zM26 8h1v1h-1zM28 8h3v1h-3zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM15 9h3v1h-3zM19 9h3v1h-3zM23 9h2v1h-2zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h7v1h-7zM12 11h2v1h-2zM18 11h1v1h-1zM21 11h3v1h-3zM5 12h2v1h-2zM8 12h1v1h-1zM10 12h2v1h-2zM13 12h1v1h-1zM18 12h1v1h-1zM20 12h1v1h-1zM22 12h1v1h-1zM24 12h1v1h-1zM26 12h1v1h-1zM28 12h5v1h-5zM4 13h4v1h-4zM9 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM15 13h3v1h-3zM21 13h3v1h-3zM25 13h2v1h-2zM29 13h1v1h-1zM32 13h1v1h-1zM4 14h3v1h-3zM8 14h5v1h-5zM14 14h2v1h-2zM17 14h1v1h-1zM22 14h1v1h-1zM27 14h1v1h-1zM29 14h4v1h-4zM5 15h1v1h-1zM7 15h2v1h-2zM13 15h2v1h-2zM16 15h1v1h-1zM21 15h3v1h-3zM25 15h3v1h-3zM31 15h1v1h-1zM6 16h2v1h-2zM9 16h3v1h-3zM13 16h1v1h-1zM16 16h2v1h-2zM19 16h1v1h-1zM21 16h1v1h-1zM24 16h1v1h-1zM26 16h2v1h-2zM29 16h1v1h-1zM5 17h1v1h-1zM7 17h2v1h-2zM12 17h1v1h-1zM16 17h2v1h-2zM19 17h1v1h-1zM24 17h4v1h-4zM31 17h2v1h-2zM7 18h4v1h-4zM12 18h1v1h-1zM16 18h1v1h-1zM20 18h2v1h-2zM26 18h2v1h-2zM30 18h3v1h-3zM8 19h2v1h-2zM14 19h1v1h-1zM19 19h2v1h-2zM23 19h5v1h-5zM31 19h2v1h-2zM4 20h1v1h-1zM6 20h3v1h-3zM10 20h2v1h-2zM13 20h1v1h-1zM15 20h1v1h-1zM17 20h2v1h-2zM23 20h4v1h-4zM29 20h1v1h-1zM31 20h1v1h-1zM9 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM19 21h1v1h-1zM24 21h4v1h-4zM29 21h1v1h-1zM31 21h2v1h-2zM4 22h1v1h-1zM6 22h5v1h-5zM14 22h2v1h-2zM18 22h1v1h-1zM21 22h1v1h-1zM24 22h2v1h-2zM27 22h1v1h-1zM30 22h3v1h-3zM5 23h2v1h-2zM8 23h1v1h-1zM11 23h1v1h-1zM14 23h1v1h-1zM16 23h4v1h-4zM21 23h1v1h-1zM23 23h2v1h-2zM26 23h1v1h-1zM28 23h1v1h-1zM31 23h2v1h-2zM4 24h1v1h-1zM6 24h1v1h-1zM10 24h1v1h-1zM13 24h1v1h-1zM16 24h3v1h-3zM20 24h2v1h-2zM24 24h6v1h-6zM12 25h3v1h-3zM16 25h1v1h-1zM20 25h2v1h-2zM23 25h2v1h-2zM28 25h1v1h-1zM31 25h2v1h-2zM4 26h7v1h-7zM12 26h3v1h-3zM18 26h1v1h-1zM22 26h3v1h-3zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h1v1h-1zM32 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM15 27h8v1h-8zM24 27h1v1h-1zM28 27h1v1h-1zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM12 28h2v1h-2zM15 28h6v1h-6zM22 28h1v1h-1zM24 28h6v1h-6zM31 28h2v1h-2zM4 29h1v1h-1zM6 29h3v1h-3zM10 29h1v1h-1zM13 29h2v1h-2zM16 29h1v1h-1zM18 29h5v1h-5zM24 29h2v1h-2zM28 29h2v1h-2zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM12 30h2v1h-2zM15 30h6v1h-6zM23 30h1v1h-1zM27 30h2v1h-2zM30 30h1v1h-1zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM15 31h3v1h-3zM20 31h2v1h-2zM24 31h1v1h-1zM27 31h1v1h-1zM29 31h1v1h-1zM31 31h1v1h-1zM4 32h7v1h-7zM13 32h1v1h-1zM15 32h1v1h-1zM18 32h4v1h-4zM23 32h4v1h-4zM28 32h1v1h-1zM31 32h2v1h-2z"/></svg>
+      <div>
+        <h2>Help Us Test It</h2>
+        <p>Have an <strong>Android</strong> phone? Scan the code with your phone’s camera to join.</p>
+        <p>Use it on your walks for two weeks and tell us what’s confusing.</p>
+        <p><strong>iPhone</strong> beta coming soon.</p>
+        <p>houndabout.dog · support@maxandme.app</p>
+      </div>
+    </div>
+    <p class="free">Free to Use. No Tracking.</p>
+    <div class="tabs">
+    <div class="tab"><span>houndabout.dog<br>Free Dog Map</span></div>
+    <div class="tab"><span>houndabout.dog<br>Free Dog Map</span></div>
+    <div class="tab"><span>houndabout.dog<br>Free Dog Map</span></div>
+    <div class="tab"><span>houndabout.dog<br>Free Dog Map</span></div>
+    <div class="tab"><span>houndabout.dog<br>Free Dog Map</span></div>
+    <div class="tab"><span>houndabout.dog<br>Free Dog Map</span></div>
+    <div class="tab"><span>houndabout.dog<br>Free Dog Map</span></div>
+    <div class="tab"><span>houndabout.dog<br>Free Dog Map</span></div>
+    </div>
+  </div>
+</body>
+</html>
