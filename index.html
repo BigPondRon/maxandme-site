@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Houndabout — everything your dog needs, on one map</title>
+  <meta name="description" content="A map of dog parks, vets, waste stations, water bowls, dog-friendly cafés, and more, kept up to date by neighbors. Free on iPhone, with no ads or tracking.">
+  <!-- Link previews (Facebook, texts, email). Plain tags, no tracking. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Houndabout">
+  <meta property="og:url" content="https://houndabout.dog/">
+  <meta property="og:title" content="Houndabout — everything your dog needs, on one map">
+  <meta property="og:description" content="Dog parks, vets, and bag stations near you, on one map checked by neighbors. Free, with no tracking.">
+  <meta property="og:image" content="https://houndabout.dog/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Houndabout paw logo with the words: Dog parks, vets, and bag stations near you, checked by neighbors.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="apple-itunes-app" content="app-id=6841643774">
+  <link rel="preload" href="fonts/AtkinsonHyperlegible_400Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="fonts/AtkinsonHyperlegible_700Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<style>
+/* Layout: a sticky top bar, a split hero (words left, the app on a phone right), then rounded
+   white cards on the app's warm paper background, the same shapes the app uses.
+   Type: the app's own Atkinson Hyperlegible, served from this site (no font services, no tracking).
+   Regular covers 400-500; Bold covers 600-900, so every heavy weight uses the real Bold file. */
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/AtkinsonHyperlegible_400Regular.ttf") format("truetype"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/AtkinsonHyperlegible_700Bold.ttf") format("truetype"); font-weight: 600 900; font-display: swap; }
+:root {
+  --bg: #F2EEE5;          /* app Theme.background */
+  --bg-deep: #E9E3D6;
+  --ink: #1A1F1C;
+  --muted: #4F5752;
+  --card: #FFFFFF;
+  --brand: #1F4D3A;
+  --brand-ink: #FFFFFF;
+  --soft: #DDEAE2;
+  --line: #E2DDD2;
+  --danger: #9F2D2D;
+  --danger-soft: #F6E1DE;
+  --saved: #A66F00;
+  --shadow: 0 2px 4px rgba(26,31,28,.05), 0 10px 28px rgba(26,31,28,.09);
+  --shadow-lg: 0 4px 8px rgba(26,31,28,.06), 0 30px 60px rgba(26,31,28,.18);
+  --font: "Atkinson Hyperlegible", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --r-card: 24px;
+  --r-pill: 28px;
+  --tap: 56px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171A18; --bg-deep: #1E2320; --ink: #F3F1EC; --muted: #C9CEC9; --card: #232824;
+    --brand: #8FD0AE; --brand-ink: #10241A; --soft: #24352D; --line: #343B36;
+    --danger: #F0938A; --danger-soft: #3A2422; --saved: #E6B44C;
+    --shadow: 0 1px 0 rgba(255,255,255,.03), 0 10px 28px rgba(0,0,0,.35);
+    --shadow-lg: 0 30px 60px rgba(0,0,0,.5);
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: 80px; }
+body {
+  margin: 0;
+  background: var(--bg); color: var(--ink);
+  font: 400 20px/1.6 var(--font);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+img { max-width: 100%; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+a { color: var(--brand); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; border-radius: 8px; }
+h1, h2, h3 { text-wrap: balance; margin: 0; line-height: 1.1; letter-spacing: -0.02em; }
+p { margin: 0; }
+.wrap {
+  max-width: 1140px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* Top bar */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 24px; padding-block: 12px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--brand); font-weight: 400; font-size: 26px; letter-spacing: -0.01em; }
+.brand b { font-weight: 700; }
+@media (prefers-color-scheme: dark) { .brand { color: var(--ink); } }
+.brand img { width: 44px; height: 44px; border-radius: 12px; }
+.nav { display: flex; gap: 4px; margin-left: auto; }
+.nav a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 18px; padding: 10px 14px; border-radius: 999px; }
+.nav a:hover { background: var(--soft); }
+
+/* Buttons: pills, 56 tall, like the app */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: var(--tap); padding: 12px 26px; border-radius: var(--r-pill); font: 700 20px/1.2 var(--font); text-decoration: none; border: 0; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
+.btn:hover { transform: translateY(-1px); }
+.btn.primary { background: var(--brand); color: var(--brand-ink); box-shadow: 0 6px 18px color-mix(in srgb, var(--brand) 30%, transparent); }
+.btn.soft { background: var(--soft); color: var(--brand); }
+.btn svg { width: 22px; height: 22px; fill: currentColor; flex: none; }
+.top .btn { min-height: 48px; padding: 8px 20px; font-size: 18px; }
+
+/* Hero */
+.hero { padding-block: 64px 40px; }
+.hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--line); padding: 6px 16px 6px 8px; border-radius: 999px; font-size: 17px; font-weight: 500; color: var(--muted); box-shadow: var(--shadow); }
+.eyebrow .dot { width: 28px; height: 28px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; flex: none; }
+.eyebrow .dot i { width: 10px; height: 10px; border-radius: 50%; background: #2F7D4A; box-shadow: 0 0 0 0 rgba(47,125,74,.5); animation: ping 2.4s infinite; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(47,125,74,.5); } 80%,100% { box-shadow: 0 0 0 10px rgba(47,125,74,0); } }
+.hero h1 { font-size: clamp(44px, 6.4vw, 76px); font-weight: 800; margin-top: 24px; letter-spacing: -0.035em; line-height: 1.02; }
+.hero h1 em { font-style: normal; color: var(--brand); }
+.hero .lead { font-size: 22px; color: var(--muted); margin-top: 24px; max-width: 32ch; }
+.hero .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 32px; padding: 0; list-style: none; font-size: 18px; color: var(--muted); }
+.facts li { display: flex; align-items: center; gap: 8px; }
+.facts svg { width: 22px; height: 22px; fill: var(--brand); }
+
+/* Phone: the app's own look, which has no dark map, so its colors are fixed on purpose */
+.phone-stage { position: relative; display: grid; place-items: center; }
+.phone-stage::before { content: ""; position: absolute; width: 92%; aspect-ratio: 1; max-width: 100%; border-radius: 50%; background: radial-gradient(circle at 50% 45%, var(--soft), transparent 68%); }
+.phone { position: relative; width: 320px; max-width: 100%; aspect-ratio: 320/660; border-radius: 48px; background: #0F1411; padding: 12px; box-shadow: var(--shadow-lg); }
+@media (prefers-color-scheme: dark) { .phone { background: #2C3430; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.14), var(--shadow-lg); } }
+.phone svg.screen { display: block; width: 100%; height: 100%; border-radius: 38px; }
+.phone svg.screen text { font-family: var(--font); }
+.pin { animation: drop .7s cubic-bezier(.3,1.5,.5,1) both; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes drop { from { transform: translateY(-18px) scale(.9); } to { transform: none; } }
+
+/* Sections */
+section { padding-block: 56px; }
+.head { max-width: 40rem; display: grid; gap: 12px; margin-bottom: 32px; }
+.kicker { font-size: 16px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--brand); }
+.head h2 { font-size: clamp(34px, 4.2vw, 48px); font-weight: 800; }
+.head p { color: var(--muted); font-size: 21px; }
+
+/* Categories */
+.kinds { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.kinds li { display: flex; align-items: center; gap: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 12px 18px 12px 12px; font-weight: 700; font-size: 19px; line-height: 1.25; transition: transform .15s ease, box-shadow .15s ease; }
+.kinds li:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.kinds .ic { width: 48px; height: 48px; flex: none; border-radius: 14px; background: var(--c); display: grid; place-items: center; }
+.kinds .ic svg { width: 26px; height: 26px; fill: #fff; }
+
+/* Emergency band */
+.emergency { margin-top: 20px; display: grid; grid-template-columns: auto 1fr auto; gap: 20px; align-items: center; background: var(--danger-soft); border-radius: var(--r-card); padding: 24px 28px; }
+.emergency .ic { width: 60px; height: 60px; border-radius: 18px; background: #9F2D2D; display: grid; place-items: center; }
+.emergency .ic svg { width: 32px; height: 32px; fill: #fff; }
+.emergency h3 { font-size: 24px; color: var(--ink); }
+.emergency p { color: var(--muted); margin-top: 4px; }
+.emergency .note { font-weight: 700; color: var(--danger); white-space: nowrap; }
+/* Dog park pages: the Emergency Vet card's shape, in the park green */
+.emergency.park { background: var(--soft); grid-template-columns: auto 1fr; }
+.emergency.park .ic { background: #2F7D4A; }
+
+/* Bag check: words left, the app's own card right (fixed app colors, like the phone) */
+.bagcheck { display: grid; grid-template-columns: 1fr minmax(0, 460px); gap: 48px; align-items: center; background: var(--card); border-radius: 36px; padding: 48px; box-shadow: var(--shadow); }
+.bagcheck .head { margin-bottom: 0; }
+.bagcheck ul { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 10px; color: var(--muted); }
+.bagcheck li { display: flex; gap: 10px; align-items: flex-start; }
+.bagcheck li svg { width: 22px; height: 22px; fill: var(--brand); flex: none; margin-top: 5px; }
+.appcard { background: #F0EDE6; border-radius: 28px; padding: 28px; display: grid; gap: 16px; color: #1A1F1C; box-shadow: var(--shadow-lg); }
+.appcard .row { display: flex; gap: 16px; align-items: center; }
+.appcard .ok { width: 56px; height: 56px; border-radius: 16px; background: #DDEAE2; display: grid; place-items: center; flex: none; }
+.appcard .ok svg { width: 30px; height: 30px; fill: #2F7D4A; }
+.appcard strong { font-size: 28px; line-height: 1.15; font-weight: 800; }
+.appcard p { color: #4F5752; }
+.appcard .yes, .appcard .no { min-height: 56px; border-radius: 28px; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 800; font-size: 20px; }
+.appcard .yes { background: #477C51; color: #fff; }
+.appcard .no { border: 2px solid #8A6232; color: #8A6232; background: #F0E9E1; }
+.appcard .yes svg { width: 26px; height: 26px; fill: currentColor; }
+.appcard small { font-size: 16px; color: #4F5752; text-align: center; }
+
+/* Steps: a real sequence, so they're numbered */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; }
+.steps li { counter-increment: s; background: var(--card); border-radius: var(--r-card); padding: 28px; box-shadow: var(--shadow); display: grid; gap: 12px; align-content: start; min-width: 0; }
+.steps li::before { content: counter(s); width: 44px; height: 44px; border-radius: 50%; background: var(--brand); color: var(--brand-ink); font-weight: 800; font-size: 22px; display: grid; place-items: center; }
+.steps h3 { font-size: 24px; }
+.steps p { color: var(--muted); }
+.ranks { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; color: var(--muted); }
+.badge { display: inline-flex; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px 6px 8px; font-weight: 700; font-size: 17px; color: var(--ink); }
+.badge b { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--c); }
+.badge b svg { width: 18px; height: 18px; fill: #fff; }
+
+/* Promise */
+.promise { background: var(--brand); color: var(--brand-ink); border-radius: 36px; padding: 48px; display: grid; grid-template-columns: .8fr 1.2fr; gap: 40px; }
+.promise h2 { font-size: clamp(34px, 4.2vw, 48px); font-weight: 800; }
+.promise .lede { margin-top: 16px; opacity: .85; }
+.promise ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 28px 32px; }
+.promise li { display: grid; gap: 6px; min-width: 0; }
+.promise li strong { font-size: 22px; }
+.promise li span { opacity: .85; font-size: 19px; }
+.promise a { color: inherit; font-weight: 700; }
+
+/* Get the app */
+.beta { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.beta .main { background: var(--card); border-radius: var(--r-card); padding: 36px; box-shadow: var(--shadow); display: grid; gap: 16px; align-content: start; }
+.beta .main h2 { font-size: clamp(32px, 3.6vw, 42px); font-weight: 800; }
+.beta .main p { color: var(--muted); }
+.towns { display: flex; flex-wrap: wrap; gap: 8px; }
+.towns span { background: var(--soft); color: var(--brand); border-radius: 999px; padding: 4px 14px; font-weight: 700; font-size: 17px; }
+.devices { display: grid; gap: 20px; }
+.device { background: var(--bg-deep); border-radius: var(--r-card); padding: 28px; display: grid; gap: 8px; }
+.device h3 { font-size: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.device h3 small { font-size: 15px; font-weight: 700; background: var(--brand); color: var(--brand-ink); border-radius: 999px; padding: 2px 10px; letter-spacing: .02em; }
+.device p { color: var(--muted); }
+.mail { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.addr { font-weight: 700; user-select: all; background: var(--bg); border: 1px dashed var(--line); padding: 8px 14px; border-radius: 12px; font-size: 19px; overflow-wrap: anywhere; }
+.copy { min-height: 48px; padding: 8px 18px; border-radius: 999px; border: 2px solid var(--brand); background: transparent; color: var(--brand); font: 700 17px var(--font); cursor: pointer; }
+.small { font-size: 17px; color: var(--muted); }
+
+/* About */
+.about { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: start; background: var(--card); border-radius: var(--r-card); padding: 40px; box-shadow: var(--shadow); max-width: 860px; }
+.about img { width: 88px; height: 88px; border-radius: 24px; }
+.about h2 { font-size: 34px; font-weight: 800; margin-bottom: 12px; }
+.about p + p { margin-top: 12px; }
+.about .sig { font-weight: 800; color: var(--brand); margin-top: 16px; }
+
+footer { border-top: 1px solid var(--line); margin-top: 32px; }
+footer .wrap { padding-block: 32px 48px; display: flex; flex-wrap: wrap; gap: 16px 40px; justify-content: space-between; font-size: 17px; color: var(--muted); }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+footer a { color: var(--ink); }
+
+@media (max-width: 900px) {
+  .hero .wrap, .promise, .beta { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; }
+  .bagcheck { grid-template-columns: 1fr; padding: 32px 24px; gap: 32px; }
+  .nav { display: none; }
+  .top .btn { margin-left: auto; }
+  .phone { width: 280px; }
+  .promise { padding: 32px 24px; }
+}
+@media (max-width: 560px) {
+  .promise ul { grid-template-columns: 1fr; }
+  .emergency { grid-template-columns: auto 1fr; }
+  .emergency .note { grid-column: 1 / -1; white-space: normal; }
+  .about { grid-template-columns: 1fr; padding: 28px; }
+  .beta .main, .device { padding: 24px; }
+  .brand { font-size: 23px; gap: 10px; }
+  .brand img { width: 40px; height: 40px; }
+  .top .wrap { gap: 12px; }
+  .top .btn { padding: 8px 16px; white-space: nowrap; }
+  .hero { padding-top: 40px; }
+}
+/* Phones: same content, tighter. Kinds become wrapping chips like the app's filter row,
+   steps put the number beside the words, and the iPhone card (already said above) steps aside. */
+@media (max-width: 700px) {
+  section { padding-block: 32px; }
+  .head { margin-bottom: 20px; gap: 8px; }
+  .hero { padding-block: 28px 8px; }
+  .hero h1 { margin-top: 18px; }
+  .hero .lead, .hero .cta, .facts { margin-top: 20px; }
+  .hero .wrap { gap: 28px; }
+  .phone { width: 250px; border-radius: 42px; padding: 10px; }
+  .phone svg.screen { border-radius: 33px; }
+  .kinds { display: flex; flex-wrap: wrap; gap: 8px; }
+  .kinds li { padding: 6px 16px 6px 6px; border-radius: 999px; font-size: 18px; gap: 10px; }
+  .kinds .ic { width: 36px; height: 36px; border-radius: 50%; }
+  .kinds .ic svg { width: 21px; height: 21px; }
+  .emergency { padding: 20px; gap: 14px; }
+  .emergency .ic { width: 48px; height: 48px; border-radius: 14px; }
+  .bagcheck { padding: 24px 18px; gap: 24px; border-radius: 28px; }
+  .appcard { padding: 20px; gap: 12px; }
+  .appcard strong { font-size: 24px; }
+  .steps { gap: 10px; }
+  .steps li { grid-template-columns: 40px 1fr; column-gap: 14px; row-gap: 4px; padding: 20px; }
+  .steps li::before { grid-row: span 2; width: 40px; height: 40px; font-size: 20px; }
+  .steps h3 { font-size: 22px; }
+  .ranks { margin-top: 16px; }
+  .promise { padding: 28px 20px; gap: 20px; border-radius: 28px; }
+  .promise ul { gap: 18px; }
+  .beta .main { gap: 12px; }
+  .devices .device:first-child { display: none; }
+  .about { padding: 24px; gap: 16px; }
+  .about img { width: 64px; height: 64px; border-radius: 18px; }
+  footer { margin-top: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<!-- Icons: Material Design Icons (Apache 2.0), the same ones the app uses; the bag is the app's own. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-park" viewBox="0 0 24 24"><path d="M11,21V16.74C10.53,16.91 10.03,17 9.5,17C7,17 5,15 5,12.5C5,11.230 5.5,10.09 6.36,9.27C6.13,8.73 6,8.13 6,7.5C6,5 8,3 10.5,3C12.06,3 13.44,3.8 14.25,5C14.33,5 14.41,5 14.5,5A5.5,5.5 0 0,1 20,10.5A5.5,5.5 0 0,1 14.5,16C14,16 13.5,15.93 13,15.79V21H11Z"/></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><path d="M5.06 3C4.63 3 4.22 3.14 3.84 3.42C3.46 3.7 3.24 4.06 3.14 4.5L2.11 8.910C1.86 10 2.06 10.92 2.690 11.73C2.81 11.85 2.93 11.97 3.04 12.07C3.63 12.64 4.28 13 5.22 13C6.16 13 6.91 12.59 7.47 12.05C8.1 12.67 8.86 13 9.8 13C10.64 13 11.44 12.63 12 12.07C12.68 12.7 13.45 13 14.3 13C15.17 13 15.91 12.67 16.54 12.05C17.11 12.62 17.86 13 18.81 13C19.76 13 20.43 12.65 21 12.06C21.09 11.97 21.18 11.87 21.28 11.77C21.94 10.95 22.14 10 21.89 8.91L20.86 4.5C20.73 4.06 20.5 3.7 20.13 3.42C19.77 3.14 19.38 3 18.94 3M18.89 4.97L19.97 9.38C20.06 9.81 19.97 10.2 19.69 10.55C19.44 10.86 19.13 11 18.75 11C18.44 11 18.17 10.9 17.95 10.66C17.73 10.43 17.61 10.16 17.58 9.84L16.97 5M5.06 5H7.03L6.42 9.84C6.3 10.63 5.91 11 5.25 11C4.84 11 4.53 10.86 4.31 10.55C4.03 10.2 3.94 9.81 4.03 9.38M9.05 5H11V9.7C11 10.05 10.89 10.35 10.64 10.62C10.39 10.88 10.08 11 9.7 11C9.36 11 9.07 10.88 8.84 10.59C8.61 10.3 8.5 10 8.5 9.66V9.5M13 5H14.95L15.5 9.5C15.58 9.92 15.5 10.27 15.21 10.57C14.95 10.87 14.61 11 14.2 11C13.89 11 13.61 10.88 13.36 10.62C13.11 10.35 13 10.05 13 9.7M3 14.03V19C3 20.11 3.89 21 5 21C9.67 21 14.33 21 19 21C20.1 21 21 20.11 21 19V14.050C20.45 14.63 19.75 14.96 19 15C18 15.03 17.25 14.74 16.54 14.05C15.94 14.65 15.14 15 14.3 15C13.4 15 12.6 14.64 12 14.07C11.43 14.64 10.65 15 9.78 15C8.87 15 8.07 14.65 7.47 14.05C6.89 14.64 6.1 15 5.23 15C4.33 15 3.66 14.65 3 14.03Z"/></symbol>
+  <symbol id="i-vet" viewBox="0 0 24 24"><path d="M10,3L8,5V7H5C3.85,7 3.12,8 3,9L2,19C1.88,20 2.54,21 4,21H20C21.46,21 22.12,20 22,19L21,9C20.88,8 20.06,7 19,7H16V5L14,3H10M10,5H14V7H10V5M11,10H13V13H16V15H13V18H11V15H8V13H11V10Z"/></symbol>
+  <symbol id="i-shelter" viewBox="0 0 24 24"><path d="M2,12L12,3L22,12H19V20H5V12H2M12,18L12.72,17.34C15.3,15 17,13.46 17,11.57C17,10.03 15.79,8.82 14.25,8.82C13.38,8.82 12.55,9.23 12,9.87C11.45,9.23 10.62,8.82 9.75,8.82C8.21,8.82 7,10.03 7,11.57C7,13.46 8.7,15 11.28,17.34L12,18Z"/></symbol>
+  <symbol id="i-groom" viewBox="0 0 24 24"><path d="M19,3L13,9L15,11L22,4V3M12,12.5A0.5,0.5 0 0,1 11.5,12A0.5,0.5 0 0,1 12,11.5A0.5,0.5 0 0,1 12.5,12A0.5,0.5 0 0,1 12,12.5M6,20A2,2 0 0,1 4,18C4,16.89 4.9,16 6,16A2,2 0 0,1 8,18C8,19.11 7.1,20 6,20M6,8A2,2 0 0,1 4,6C4,4.89 4.9,4 6,4A2,2 0 0,1 8,6C8,7.11 7.1,8 6,8M9.64,7.64C9.87,7.14 10,6.59 10,6A4,4 0 0,0 6,2A4,4 0 0,0 2,6A4,4 0 0,0 6,10C6.59,10 7.14,9.87 7.64,9.64L10,12L7.64,14.36C7.14,14.13 6.59,14 6,14A4,4 0 0,0 2,18A4,4 0 0,0 6,22A4,4 0 0,0 10,18C10,17.41 9.87,16.86 9.64,16.36L12,14L19,21H22V20L9.64,7.64Z"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M12 6.7 L7.6 2.0 Q9.9 3.2 12 2.7 Q14.1 3.2 16.4 2.0 Z"/><ellipse cx="12" cy="8.9" rx="2.3" ry="1"/><path d="M10.1 11.1 C6.4 12 4.6 14.8 4.6 17.4 C4.6 20.4 7.6 21.9 12 21.9 C16.4 21.9 19.4 20.4 19.4 17.4 C19.4 14.8 17.6 12 13.9 11.1 Q12 11.8 10.1 11.1 Z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M9,3V4H4V6H5V19A2,2 0 0,0 7,21H17A2,2 0 0,0 19,19V6H20V4H15V3H9M9,8H11V17H9V8M13,8H15V17H13V8Z"/></symbol>
+  <!-- Waste station: the app's icon B, a bag and a can side by side -->
+  <symbol id="i-waste" viewBox="0 0 34 24"><use href="#i-bag" x="0" y="2" width="17" height="20"/><use href="#i-trash" x="15" y="2" width="19" height="20"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24"><path d="M18.71,19.5C17.88,20.74 17,21.95 15.66,21.97C14.32,22 13.89,21.18 12.37,21.18C10.84,21.18 10.37,21.95 9.1,22C7.79,22.05 6.8,20.68 5.96,19.47C4.25,17 2.94,12.45 4.7,9.39C5.57,7.87 7.13,6.91 8.82,6.88C10.1,6.86 11.32,7.75 12.11,7.75C12.89,7.75 14.37,6.68 15.92,6.84C16.57,6.87 18.39,7.1 19.56,8.82C19.47,8.88 17.39,10.1 17.41,12.63C17.44,15.65 20.06,16.66 20.09,16.67C20.06,16.74 19.67,18.11 18.71,19.5M13,3.5C13.73,2.67 14.94,2.04 15.94,2C16.07,3.17 15.6,4.35 14.9,5.19C14.21,6.04 13.07,6.7 11.95,6.61C11.8,5.46 12.36,4.26 13,3.5Z"/></symbol>
+  <symbol id="i-android" viewBox="0 0 24 24"><path d="M16.61,15.15C16.15,15.15 15.77,14.78 15.77,14.32S16.15,13.5 16.61,13.5H16.61C17.07,13.5 17.45,13.86 17.45,14.32C17.45,14.78 17.07,15.15 16.61,15.15M7.41,15.15C6.95,15.15 6.57,14.78 6.57,14.32C6.57,13.86 6.95,13.5 7.41,13.5H7.41C7.87,13.5 8.24,13.86 8.24,14.32C8.24,14.78 7.87,15.15 7.41,15.15M16.91,10.14L18.58,7.26C18.67,7.09 18.61,6.88 18.45,6.79C18.28,6.69 18.07,6.75 18,6.92L16.29,9.83C14.95,9.22 13.5,8.9 12,8.91C10.47,8.91 9,9.24 7.73,9.82L6.04,6.91C5.95,6.74 5.74,6.68 5.57,6.78C5.4,6.87 5.35,7.08 5.44,7.25L7.1,10.13C4.25,11.69 2.29,14.58 2,18H22C21.72,14.59 19.77,11.7 16.91,10.14H16.91Z"/></symbol>
+  <symbol id="i-water" viewBox="0 0 24 24"><path d="M12,20A6,6 0 0,1 6,14C6,10 12,3.25 12,3.25C12,3.25 18,10 18,14A6,6 0 0,1 12,20Z"/></symbol>
+  <symbol id="i-vaccine" viewBox="0 0 24 24"><path d="M19,20V22.97H17V20H14V18H17V15H19V18H22V20H19M12,1L21,5V11C21,11.9 20.9,12.78 20.71,13.65C19.9,13.23 19,13 18,13A6,6 0 0,0 12,19C12,20.36 12.45,21.62 13.22,22.62L12,23C6.84,21.74 3,16.55 3,11V5L12,1Z"/></symbol>
+  <symbol id="i-event" viewBox="0 0 24 24"><path d="M19,19H5V8H19M19,3H18V1H16V3H8V1H6V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5A2,2 0 0,0 19,3M16.53,11.06L15.47,10L10.59,14.88L8.47,12.76L7.41,13.82L10.59,17L16.53,11.06Z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12,21.35L10.55,20.03C5.4,15.36 2,12.27 2,8.5C2,5.41 4.42,3 7.5,3C9.24,3 10.91,3.81 12,5.08C13.09,3.81 14.76,3 16.5,3C19.58,3 22,5.41 22,8.5C22,12.27 18.6,15.36 13.45,20.03L12,21.35Z"/></symbol>
+  <symbol id="i-eat" viewBox="0 0 24 24"><path d="M11,9H9V2H7V9H5V2H3V9C3,11.12 4.66,12.84 6.75,12.97V22H9.25V12.97C11.34,12.84 13,11.12 13,9V2H11V9M16,6V14H18.5V22H21V2C18.24,2 16,4.24 16,6Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M20,8L12,13L4,8V6L12,11L20,6M20,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V6C22,4.89 21.1,4 20,4Z"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M15,19L9,16.89V5L15,7.11M20.5,3C20.44,3 20.39,3 20.34,3L15,5.1L9,3L3.36,4.9C3.15,4.97 3,5.15 3,5.38V20.5A0.5,0.5 0 0,0 3.5,21C3.55,21 3.61,21 3.66,21L9,18.9L15,21L20.64,19.1C20.85,19 21,18.85 21,18.62V3.5A0.5,0.5 0 0,0 20.5,3Z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12,17.27L18.18,21L16.54,13.64L22,8.24L14.81,7.62L12,1L9.19,7.62L2,8.24L7.45,13.64L5.82,21L12,17.27Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5M12,2A7,7 0 0,0 5,9C5,14.25 12,22 12,22C12,22 19,14.25 19,9A7,7 0 0,0 12,2Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z"/></symbol>
+  <!-- Map pin body, like the app: a rounded square with a white edge and a small point at the bottom center -->
+  <symbol id="pinbody" viewBox="0 0 40 46"><path d="M13 3H27A10 10 0 0 1 37 13V27A10 10 0 0 1 27 37H25L20 43L15 37H13A10 10 0 0 1 3 27V13A10 10 0 0 1 13 3Z" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></symbol>
+  <symbol id="i-siren" viewBox="0 0 24 24"><path d="M6,6.9L3.87,4.78L5.28,3.37L7.4,5.5L6,6.9M13,1V4H11V1H13M20.13,4.78L18,6.9L16.6,5.5L18.72,3.37L20.13,4.78M4.5,10.5V12.5H1.5V10.5H4.5M19.5,10.5H22.5V12.5H19.5V10.5M6,20H18A2,2 0 0,1 20,22H4A2,2 0 0,1 6,20M12,5A6,6 0 0,1 18,11V19H6V11A6,6 0 0,1 12,5M11,13V17H13V13H15V11H13V7H11V11H9V13H11Z"/></symbol>
+  <symbol id="i-locate" viewBox="0 0 24 24"><path d="M12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8M3.05,13H1V11H3.05C3.5,6.83 6.83,3.5 11,3.05V1H13V3.05C17.17,3.5 20.5,6.83 20.95,11H23V13H20.95C20.5,17.17 17.17,20.5 13,20.95V23H11V20.95C6.83,20.5 3.5,17.17 3.05,13M12,5A7,7 0 0,0 5,12A7,7 0 0,0 12,19A7,7 0 0,0 19,12A7,7 0 0,0 12,5Z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M7,5H21V7H7V5M7,13V11H21V13H7M4,4.5A1.5,1.5 0 0,1 5.5,6A1.5,1.5 0 0,1 4,7.5A1.5,1.5 0 0,1 2.5,6A1.5,1.5 0 0,1 4,4.5M4,10.5A1.5,1.5 0 0,1 5.5,12A1.5,1.5 0 0,1 4,13.5A1.5,1.5 0 0,1 2.5,12A1.5,1.5 0 0,1 4,10.5M7,19V17H21V19H7M4,16.5A1.5,1.5 0 0,1 5.5,18A1.5,1.5 0 0,1 4,19.5A1.5,1.5 0 0,1 2.5,18A1.5,1.5 0 0,1 4,16.5Z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z"/></symbol>
+  <symbol id="i-star-o" viewBox="0 0 24 24"><path d="M12,15.39L8.24,17.66L9.23,13.38L5.91,10.5L10.29,10.13L12,6.09L13.71,10.13L18.09,10.5L14.77,13.38L15.76,17.66M22,9.24L14.81,8.63L12,2L9.19,8.63L2,9.24L7.45,13.97L5.82,21L12,17.27L18.18,21L16.54,13.97L22,9.24Z"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><path d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,6A2,2 0 0,0 10,8A2,2 0 0,0 12,10A2,2 0 0,0 14,8A2,2 0 0,0 12,6M12,13C14.67,13 20,14.33 20,17V20H4V17C4,14.33 9.33,13 12,13M12,14.9C9.03,14.9 5.9,16.36 5.9,17V18.1H18.1V17C18.1,16.36 14.97,14.9 12,14.9Z"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/logo.svg" alt=""><span><b>Hound</b>about</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#map">What’s on the map</a>
+      <a href="#bags">Bag check</a>
+      <a href="#how">How it works</a>
+      <a href="#promise">Our promise</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="btn primary" href="#get">Get the app</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow"><span class="dot"><i></i></span>On the App Store now. Android beta coming soon.</span>
+        <h1>Everything your dog needs, <em>on one map.</em></h1>
+        <p class="lead">Every dog park, vet, and bag station near you, checked by real neighbors. Free to use, with no tracking.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://apps.apple.com/us/app/houndabout/id6841643774"><svg><use href="#i-apple"/></svg>Get it for iPhone</a>
+          <a class="btn soft" href="#get"><svg><use href="#i-android"/></svg>Android: join the beta</a>
+        </div>
+        <ul class="facts">
+          <li><svg><use href="#i-check"/></svg>Free, forever</li>
+          <li><svg><use href="#i-check"/></svg>No ads or tracking</li>
+          <li><svg><use href="#i-check"/></svg>Checked by neighbors</li>
+        </ul>
+      </div>
+
+      <div class="phone-stage" aria-hidden="true">
+        <div class="phone">
+          <svg class="screen" viewBox="0 0 296 636">
+            <!-- map ground -->
+            <defs><clipPath id="scr"><rect width="296" height="636" rx="36"/></clipPath><filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#1A1F1C" flood-opacity=".2"/></filter></defs>
+            <g clip-path="url(#scr)">
+            <rect width="296" height="636" fill="#EDE9DF"/>
+            <path d="M-10 250 C60 230 110 300 170 280 S260 210 310 240 V420 C240 400 200 450 130 440 S30 380 -10 400Z" fill="#D7E6CF"/>
+            <path d="M190 110 C230 100 270 130 300 120 V200 C260 210 220 180 190 190Z" fill="#CFE0EE"/>
+            <g fill="none" stroke="#F8F5EE" stroke-linecap="round" opacity=".9">
+              <path d="M-10 170 C80 180 150 140 310 160" stroke-width="14"/>
+              <path d="M90 -10 C100 150 70 330 110 650" stroke-width="12"/>
+              <path d="M-10 500 C90 470 200 520 310 470" stroke-width="10"/>
+              <path d="M200 -10 C190 200 230 380 210 650" stroke-width="8"/>
+              <path d="M-10 340 L310 360" stroke-width="6"/>
+            </g>
+
+            <!-- pins: color and icon, as rounded squares like the app -->
+            <path d="M40 300 C60 290 80 296 82 312 C84 328 62 336 46 330 C32 324 28 308 40 300Z" fill="#AFD3EE"/>
+            <g class="pin" style="animation-delay:.05s"><use href="#pinbody" x="86" y="186" width="34" height="39" fill="#4F6D7A"/><use href="#i-groom" x="93" y="193" width="20" height="20" fill="#fff"/></g>
+            <g class="pin" style="animation-delay:.15s"><use href="#pinbody" x="40" y="200" width="34" height="39" fill="#C56A12"/><use href="#i-store" x="47" y="207" width="20" height="20" fill="#fff"/></g>
+            <!-- a stack of 3 waste stations on one spot -->
+            <g class="pin" style="animation-delay:.3s">
+              <use href="#pinbody" x="98" y="256" width="34" height="39" fill="#3B6A0C"/>
+              <use href="#pinbody" x="94" y="260" width="34" height="39" fill="#467B0E"/>
+              <use href="#pinbody" x="90" y="264" width="34" height="39" fill="#4F8A10"/><use href="#i-waste" x="95" y="272" width="24" height="17" fill="#fff"/>
+              <circle cx="128" cy="258" r="10" fill="#fff" stroke="#E2DDD2"/><text x="128" y="262.5" text-anchor="middle" font-size="12" font-weight="800" fill="#1A1F1C">3</text>
+            </g>
+            <g class="pin" style="animation-delay:.45s"><use href="#pinbody" x="60" y="326" width="34" height="39" fill="#2F7D4A"/><use href="#i-park" x="67" y="333" width="20" height="20" fill="#fff"/></g>
+            <g class="pin" style="animation-delay:.55s"><use href="#pinbody" x="160" y="196" width="34" height="39" fill="#A63D57"/><use href="#i-vet" x="167" y="203" width="20" height="20" fill="#fff"/></g>
+            <g class="pin" style="animation-delay:.65s"><use href="#pinbody" x="226" y="214" width="34" height="39" fill="#4F6D7A"/><use href="#i-groom" x="233" y="221" width="20" height="20" fill="#fff"/></g>
+            <g class="pin" style="animation-delay:.75s"><use href="#pinbody" x="150" y="292" width="34" height="39" fill="#1D5FBF"/><use href="#i-water" x="157" y="299" width="20" height="20" fill="#fff"/></g>
+            <g class="pin" style="animation-delay:.85s"><use href="#pinbody" x="240" y="320" width="34" height="39" fill="#0E7490"/><use href="#i-eat" x="247" y="327" width="20" height="20" fill="#fff"/></g>
+            <g class="pin" style="animation-delay:.95s"><use href="#pinbody" x="196" y="262" width="34" height="39" fill="#C56A12"/><use href="#i-store" x="203" y="269" width="20" height="20" fill="#fff"/></g>
+
+            <!-- search + chips -->
+            <rect x="14" y="44" width="268" height="44" rx="22" fill="#fff" filter="url(#sh)"/>
+            <use href="#i-search" x="28" y="55" width="22" height="22" fill="#1A1F1C"/>
+            <text x="58" y="71" font-size="15" fill="#4F5752">Search places or towns</text>
+            <g font-size="13" font-weight="700" filter="url(#sh)">
+              <!-- chips scroll sideways in the app, so the last one runs off the edge -->
+              <rect x="14" y="98" width="104" height="34" rx="17" fill="#2A4A3A"/><use href="#i-pin" x="24" y="106" width="18" height="18" fill="#fff"/><text x="46" y="120" fill="#fff">All places</text>
+              <rect x="124" y="98" width="78" height="34" rx="17" fill="#fff"/><use href="#i-star" x="134" y="106" width="18" height="18" fill="#A66F00"/><text x="156" y="120" fill="#1A1F1C">Saved</text>
+              <rect x="208" y="98" width="110" height="34" rx="17" fill="#fff"/><use href="#i-park" x="218" y="106" width="18" height="18" fill="#2F7D4A"/><text x="240" y="120" fill="#1A1F1C">Dog parks</text>
+            </g>
+            <!-- Emergency Vet, bottom left above the list; locate button bottom right -->
+            <rect x="14" y="396" width="162" height="40" rx="20" fill="#9F2D2D" filter="url(#sh)"/>
+            <use href="#i-siren" x="26" y="405" width="22" height="22" fill="#fff"/>
+            <text x="52" y="421" textLength="110" lengthAdjust="spacingAndGlyphs" font-size="15" font-weight="800" fill="#fff">Emergency Vet</text>
+            <circle cx="262" cy="416" r="20" fill="#fff" filter="url(#sh)"/>
+            <use href="#i-locate" x="251" y="405" width="22" height="22" fill="#1A1F1C"/>
+            <text x="282" y="447" text-anchor="end" font-size="7.5" fill="#4F5752">Places © OpenStreetMap contributors, Overture Maps</text>
+
+            <!-- the "places here" list, as after tapping a stack -->
+            <path d="M0 476 A22 22 0 0 1 22 454 H274 A22 22 0 0 1 296 476 V636 H0Z" fill="#F2EEE5"/>
+            <rect x="128" y="461" width="40" height="5" rx="2.5" fill="#C9C3B6"/>
+            <g>
+              <text x="14" y="494" font-size="18" font-weight="800" fill="#1A1F1C">3 places here</text>
+              <rect x="212" y="474" width="70" height="30" rx="15" fill="#DDEAE2" stroke="#1F4D3A" stroke-width="1.5"/>
+              <text x="247" y="494" text-anchor="middle" font-size="14" font-weight="800" fill="#1F4D3A">Close</text>
+              <rect x="14" y="512" width="268" height="68" rx="16" fill="#fff"/>
+              <rect x="24" y="521" width="50" height="50" rx="10" fill="#B8C7B0"/>
+              <path d="M24 552 L40 538 L52 548 L62 540 L74 552 V561 A10 10 0 0 1 64 571 H34 A10 10 0 0 1 24 561Z" fill="#8FA586"/>
+              <rect x="58" y="555" width="20" height="20" rx="5" fill="#4F8A10" stroke="#fff" stroke-width="1.5"/>
+              <use href="#i-waste" x="61" y="560" width="14" height="10" fill="#fff"/>
+              <text x="86" y="540" font-size="14" font-weight="800" fill="#1A1F1C">Small dog area station</text>
+              <text x="86" y="557" font-size="12" fill="#4F5752">Waste station</text>
+              <text x="86" y="572" font-size="11" font-weight="700" fill="#2F7D4A">A neighbor checked it 2 days ago</text>
+            </g>
+            <!-- tab bar -->
+            <rect x="0" y="588" width="296" height="48" fill="#fff"/>
+            <g font-size="10" text-anchor="middle">
+              <rect x="12" y="592" width="36" height="22" rx="11" fill="#DDEAE2"/>
+              <use href="#i-map" x="21" y="594" width="18" height="18" fill="#1F4D3A"/><text x="30" y="626" font-weight="800" fill="#1F4D3A">Map</text>
+              <use href="#i-list" x="80" y="594" width="18" height="18" fill="#4F5752"/><text x="89" y="626" fill="#4F5752">Nearby</text>
+              <use href="#i-plus" x="139" y="594" width="18" height="18" fill="#4F5752"/><text x="148" y="626" fill="#4F5752">Add</text>
+              <use href="#i-star-o" x="198" y="594" width="18" height="18" fill="#4F5752"/><text x="207" y="626" fill="#4F5752">Picks</text>
+              <use href="#i-person" x="257" y="594" width="18" height="18" fill="#4F5752"/><text x="266" y="626" fill="#4F5752">Me</text>
+            </g>
+            <!-- status bar -->
+            <text x="34" y="26" font-size="13" font-weight="700" fill="#1A1F1C">9:41</text>
+            <rect x="108" y="10" width="80" height="22" rx="11" fill="#0F1411"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="map">
+    <div class="wrap">
+      <div class="head">
+        <span class="kicker">What’s on the map</span>
+        <h2>Every kind of place your dog needs, from dog parks to water bowls.</h2>
+        <p>Each one has its own color <em>and</em> its own picture, so you never have to tell colors apart.</p>
+      </div>
+      <ul class="kinds">
+        <li style="--c:#2F7D4A"><span class="ic"><svg><use href="#i-park"/></svg></span>Dog parks</li>
+        <li style="--c:#A63D57"><span class="ic"><svg><use href="#i-vet"/></svg></span>Vets</li>
+        <li style="--c:#4F8A10"><span class="ic"><svg viewBox="0 0 34 24" style="width:32px"><use href="#i-waste"/></svg></span>Waste stations</li>
+        <li style="--c:#1D5FBF"><span class="ic"><svg><use href="#i-water"/></svg></span>Water bowls</li>
+        <li style="--c:#0E7490"><span class="ic"><svg><use href="#i-eat"/></svg></span>Dog-friendly cafés &amp; restaurants</li>
+        <li style="--c:#C56A12"><span class="ic"><svg><use href="#i-store"/></svg></span>Pet stores</li>
+        <li style="--c:#4F6D7A"><span class="ic"><svg><use href="#i-groom"/></svg></span>Groomers</li>
+        <li style="--c:#8A6232"><span class="ic"><svg><use href="#i-shelter"/></svg></span>Shelters</li>
+        <li style="--c:#3A3A3A"><span class="ic"><svg><use href="#i-bag"/></svg></span>Bag dispensers</li>
+        <li style="--c:#6B4F3A"><span class="ic"><svg><use href="#i-trash"/></svg></span>Trash cans</li>
+        <li style="--c:#6B3FA0"><span class="ic"><svg><use href="#i-vaccine"/></svg></span>Vaccine clinics &amp; events</li>
+        <li style="--c:#B4336A"><span class="ic"><svg><use href="#i-heart"/></svg></span>Adoption events</li>
+      </ul>
+
+      <div class="emergency">
+        <span class="ic"><svg><use href="#i-phone"/></svg></span>
+        <div>
+          <h3>Emergency Vet, one tap from the map</h3>
+          <p>Emergency and 24-hour vets near you, each with a Call button and how far away it is. Animal Poison Control is one tap away too.</p>
+        </div>
+        <span class="note">In an emergency, call ahead.</span>
+      </div>
+
+      <div class="emergency park">
+        <span class="ic"><svg><use href="#i-park"/></svg></span>
+        <div>
+          <h3>A page for every dog park</h3>
+          <p>See the park from above with its bag stations, trash cans, and water bowls, and whether it’s fenced or off-leash, as neighbors answered.</p>
+        </div>
+      </div>
+      <p class="small" style="margin-top:20px">Plus Picks: our hand-picked natural food, treats, and toys, and what other owners recommend.</p>
+    </div>
+  </section>
+
+  <section id="bags">
+    <div class="wrap">
+      <div class="bagcheck">
+        <div class="head">
+          <span class="kicker">Bag check</span>
+          <h2>Know there are bags before you walk there.</h2>
+          <p>An empty dispenser is no help halfway through a walk. So every bag dispenser and waste station on the map shows when a neighbor last saw bags in it.</p>
+          <ul>
+            <li><svg><use href="#i-check"/></svg><span>One tap when you pass by: it has bags, or it’s out.</span></li>
+            <li><svg><use href="#i-check"/></svg><span>Only people standing at the dispenser can answer, so it’s real.</span></li>
+            <li><svg><use href="#i-check"/></svg><span>Out of bags? You’ll know to bring your own, or head to the next one.</span></li>
+          </ul>
+        </div>
+        <div class="appcard" role="img" aria-label="A bag dispenser in the app: Had bags 20 minutes ago. You’re here. Does it have bags now? Yes, it has bags. No, it’s out of bags.">
+          <div class="row">
+            <span class="ok"><svg><use href="#i-check"/></svg></span>
+            <strong>Had bags 20 minutes ago.</strong>
+          </div>
+          <p>You’re here. Does it have bags now?</p>
+          <span class="yes"><svg><use href="#i-check"/></svg>Yes, it has bags</span>
+          <span class="no">No, it’s out of bags</span>
+          <small>From the app, on a waste station at a dog park.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="head">
+        <span class="kicker">How neighbors add places</span>
+        <h2>The small things are added by someone standing right there.</h2>
+        <p>Parks, vets, and stores come from public map data. Bags, cans, water bowls, and events come from neighbors, like this:</p>
+      </div>
+      <ol class="steps">
+        <li><h3>Stand at the place</h3><p>Take a photo with the app’s camera. There’s no photo library, so every photo proves it’s real.</p></li>
+        <li><h3>The phone checks where you are</h3><p>Your location is read the moment you take the photo, so a pin can’t be dropped from the couch.</p></li>
+        <li><h3>A reviewer confirms it</h3><p>Then it shows on the map. Anyone nearby can later tap “Still here?” to keep it fresh.</p></li>
+      </ol>
+      <div class="ranks">
+        <span>Neighbors earn points, ranks, and badges for the small things:</span>
+        <span class="badge" style="--c:#4F8A10"><b><svg viewBox="0 0 34 24" style="width:22px"><use href="#i-waste"/></svg></b>A waste station</span>
+        <span class="badge" style="--c:#1D5FBF"><b><svg><use href="#i-water"/></svg></b>A water bowl</span>
+        <span class="badge" style="--c:#6B3FA0"><b><svg><use href="#i-event"/></svg></b>A vaccine day</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="promise">
+    <div class="wrap">
+      <div class="promise">
+        <div>
+          <h2>Our promise</h2>
+          <p class="lede">The useful parts stay free, and nothing follows you around the internet.</p>
+        </div>
+        <ul>
+          <li><strong>Free, forever.</strong><span>The map, search, Emergency Vet, and adding places are never locked.</span></li>
+          <li><strong>No tracking, ever.</strong><span>No ad networks, no trackers, no pop-ups, banners, or video ads. <a href="privacy">Privacy policy</a></span></li>
+          <li><strong>Honest about money.</strong><span>Local businesses may someday pay for a featured listing. It will always say “Sponsored” in plain sight, and never appear on the Emergency Vet screen. <a href="business">How it would work</a></span></li>
+          <li><strong>Easy to read.</strong><span>Text follows your phone’s text-size setting.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="get">
+    <div class="wrap beta">
+      <div class="main">
+        <span class="kicker">Get Houndabout</span>
+        <h2>Free on iPhone today. Android is next.</h2>
+        <p>The map covers California, Colorado, Florida, Idaho, Texas, and Washington, with more states on the way. These towns are filled in best, because we walk them ourselves:</p>
+        <div class="towns"><span>Frazier Park</span><span>Lebec</span><span>Pine Mountain Club</span><span>Lake of the Woods</span></div>
+        <div class="mail">
+          <a class="btn primary" href="https://apps.apple.com/us/app/houndabout/id6841643774"><svg><use href="#i-apple"/></svg>Download on the App Store</a>
+        </div>
+        <p>On Android? Email us to join the beta. Tell us the Google account on your phone (usually your Gmail) and the town where you walk your dog.</p>
+        <div class="mail">
+          <a class="btn soft" href="mailto:support@houndabout.dog?subject=Houndabout%20Android%20beta&amp;body=I%E2%80%99d%20like%20to%20test%20Houndabout%20on%20Android.%0A%0AThe%20Google%20account%20email%20on%20my%20phone%3A%20%0ATown%20where%20I%20walk%20my%20dog%3A%20%0A"><svg><use href="#i-mail"/></svg>Email us to join</a>
+        </div>
+        <div class="mail">
+          <span class="addr" id="addr">support@houndabout.dog</span>
+          <button type="button" class="copy" id="copy" hidden>Copy the address</button>
+        </div>
+        <p class="small">Nothing happened, or the wrong app opened? <a id="gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=support@houndabout.dog&amp;su=Houndabout%20Android%20beta">Open it in Gmail</a>. We use your email only to invite you and hear what you think. We’ll write back within a day or two.</p>
+      </div>
+      <div class="devices">
+        <div class="device">
+          <h3>iPhone <small>AVAILABLE NOW</small></h3>
+          <p>Free on the App Store, and no account needed to start.</p>
+        </div>
+        <div class="device">
+          <h3>Android <small>BETA SOON</small></h3>
+          <p>We’re starting with a small test group on Google Play. Once you’re invited, please keep the app installed for two weeks: Google requires it before the app can go public.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="about">
+        <img src="img/logo.svg" alt="">
+        <div>
+          <h2>About Houndabout</h2>
+          <p>We’re Carson and family in Frazier Park, with our three dogs, Milo, Penny, and Kooper.</p>
+          <p>Houndabout started on our own walks: where’s the nearest bag station, which park is fenced, who’s open at 2 a.m. when a dog eats something it shouldn’t. Now it’s a map of all of it, added and checked by neighbors. Questions or ideas? We read every email at <a href="mailto:support@houndabout.dog">support@houndabout.dog</a>.</p>
+          <p class="sig">Carson and family</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#top"><img src="img/logo.svg" alt="" style="width:32px;height:32px;border-radius:9px"><span><b>Hound</b>about</span></a>
+      <p style="margin-top:8px">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> and <a href="https://overturemaps.org/">Overture Maps</a>.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="business">For businesses and partners</a>
+      <a href="privacy">Privacy policy</a>
+      <a href="terms">Terms of use</a>
+      <a href="mailto:support@houndabout.dog">support@houndabout.dog</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  // Gmail app on iPhone/iPad; Gmail in the browser everywhere else. Copy button where the browser allows it. No tracking.
+  (function () {
+    var g = document.getElementById('gmail');
+    if (/iPhone|iPad|iPod/.test(navigator.userAgent)) g.href = 'googlegmail:///co?to=support@houndabout.dog&subject=Houndabout%20Android%20beta';
+    var c = document.getElementById('copy');
+    if (navigator.clipboard) {
+      c.hidden = false;
+      c.onclick = function () { navigator.clipboard.writeText('support@houndabout.dog').then(function () { c.textContent = 'Copied'; }); };
+    }
+  })();
+</script>
+</body>
+</html>
